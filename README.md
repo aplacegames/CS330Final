@@ -1,2 +1,2 @@
 # CS330Final
-![Database Chart Screenshot](.png)
+![Database Chart Screenshot](DatabaseScreenshot.png)

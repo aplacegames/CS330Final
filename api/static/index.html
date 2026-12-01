@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price Viewer</title>
+</head>
+<body>
+
+
+<main>
+  <h1>Stock Price Viewer</h1>
+  <p>Shows the past 5 years stock prices of AMD, INTC, and IBM</p>
+</main>
+
+<select id ="symbol">
+    <option value="AMD">AMD</option>
+    <option value="IBM">IBM</option>
+    <option value="INTC">INTC</option>
+</select>
+<div style="max-width: 900px; margin: 0 auto;">
+  <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('myChart');
+
+  let chart = null;
+
+function loadChart (symbol){
+
+  fetch('/prices/' + symbol)
+    
+    .then(response => response.json())
+    .then(rows =>{const labels = rows.map(r => r.trade_date);
+                    const prices = rows.map(r => r.close_price);
+        if (chart){
+        chart.destroy()
+        }
+        
+
+
+ chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: symbol,
+        data: prices,
+        borderWidth: 1,
+          pointRadius: 0
+
+      }]
+    },
+    options: { 
+        scales:{ x: {ticks: { maxTicksLimit: 25 } } }    
+    }
+    
+  });
+});
+}
+
+const picker = document.getElementById('symbol');
+  picker.addEventListener('change', () => {loadChart(picker.value);});
+  loadChart('AMD');
+
+
+
+</script>
+
+
+
+
+</body>
+</html>
